@@ -176,6 +176,7 @@ Also: **Settings → Code security → Dependabot alerts** and **Dependabot secu
    | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Turnstile site key (§5) |
    | `NETLIFY_PROXY_SIGNING_SECRET` | same value as on Render (§1). **Its scopes must include Runtime**, or the proxy can't sign |
    | `NEXT_PUBLIC_SENTRY_DSN` | optional (§14) |
+   | `WHATSAPP_NUMBER` | optional, server-only: international format, e.g. `+91…`; shows the WhatsApp chat buttons |
 
 3. HTTPS is automatic on `*.netlify.app`.
 4. Deploy previews of PR #2 also build against the API. Public pages work there, but **logging in only works on `adyraforge.netlify.app`**: the API trusts that one origin for CSRF and signatures.

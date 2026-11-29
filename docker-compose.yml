@@ -50,6 +50,8 @@ services:
       NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
       # Cloudflare's public always-pass test site key (development only).
       NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${NEXT_PUBLIC_TURNSTILE_SITE_KEY:-1x00000000000000000000AA}
+      # Optional click-to-chat number (server-only); unset hides the WhatsApp buttons.
+      WHATSAPP_NUMBER: ${WHATSAPP_NUMBER:-}
       WATCHPACK_POLLING: "true"
     volumes:
       - ./frontend:/app

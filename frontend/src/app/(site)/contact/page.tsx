@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { ContactForm } from "@/components/site/ContactForm";
+import { WhatsAppLink } from "@/components/site/WhatsAppLink";
 import { site } from "@/lib/site";
+import { whatsappUrl } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -20,6 +22,7 @@ export default function ContactPage() {
           Tell {site.founder} what you need. Not sure about scope yet? The{" "}
           <Link href="/planner">project planner</Link> walks you through it.
         </p>
+        <WhatsAppLink href={whatsappUrl()} className="mt-6" />
         <dl className="mt-10 space-y-4 text-sm">
           <div>
             <dt className="text-muted">Email</dt>

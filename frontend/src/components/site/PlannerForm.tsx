@@ -8,6 +8,7 @@ import { api } from "@/lib/api";
 import { site } from "@/lib/site";
 
 import { Honeypot, Turnstile } from "./Turnstile";
+import { WhatsAppLink } from "./WhatsAppLink";
 import { BUDGETS, FEATURES, PROJECT_TYPES, TIMELINES, utmFromUrl } from "./form-options";
 
 type Result = {
@@ -57,7 +58,8 @@ function Choice({
   );
 }
 
-export function PlannerForm() {
+/** `whatsapp` is a prebuilt link from the server page; the number env stays server-side. */
+export function PlannerForm({ whatsapp = null }: { whatsapp?: string | null }) {
   const [step, setStep] = useState(0);
   const [projectType, setProjectType] = useState("business_website");
   const [pages, setPages] = useState("5");
@@ -130,6 +132,7 @@ export function PlannerForm() {
             ? `${site.founder} will reply to ${contact.email}.`
             : "Add your details on the contact page if you'd like a reply."}
         </p>
+        <WhatsAppLink href={whatsapp} className="mt-4" />
         {result.recommended_services.length > 0 && (
           <>
             <p className="mt-6 text-sm uppercase tracking-wider text-muted">Likely a fit</p>

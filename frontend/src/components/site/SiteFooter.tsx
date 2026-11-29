@@ -1,8 +1,10 @@
 import Link from "next/link";
 
 import { nav, site } from "@/lib/site";
+import { whatsappUrl } from "@/lib/whatsapp";
 
 import { Logo } from "./SiteHeader";
+import { WhatsAppLink } from "./WhatsAppLink";
 
 export function SiteFooter() {
   return (
@@ -38,6 +40,7 @@ export function SiteFooter() {
               GitHub<span className="sr-only"> (opens in a new tab)</span>
             </a>
           </p>
+          <WhatsAppLink href={whatsappUrl()} className="mt-2" />
           <p className="pt-2 text-muted">
             <Link href="/login" className="text-muted">
               Client portal

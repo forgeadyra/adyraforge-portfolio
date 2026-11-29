@@ -5,8 +5,8 @@ import { ProcessTimeline } from "@/components/site/ProcessTimeline";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { Reveal } from "@/components/site/Reveal";
 import {
+  BuiltToPerform,
   CtaBand,
-  ProofBar,
   SectionHeading,
   ServiceCards,
   Testimonials,
@@ -17,12 +17,16 @@ import { site } from "@/lib/site";
 export const revalidate = 3600;
 
 export default async function HomePage() {
-  const [stats, featured, services, testimonials] = await Promise.all([
-    content.stats(),
-    content.featured(),
+  const [projects, services, testimonials] = await Promise.all([
+    content.projects(),
     content.services(),
     content.testimonials(),
   ]);
+  // Client work first, then concepts (each card carries its Concept/Client badge).
+  const recent = [
+    ...projects.filter((p) => p.kind === "client"),
+    ...projects.filter((p) => p.kind !== "client"),
+  ].slice(0, 3);
 
   return (
     <>
@@ -40,7 +44,7 @@ export default async function HomePage() {
           </h1>
           <p className="mt-6 max-w-lg text-lg text-ink/80">
             Fast business websites, landing pages and web applications, designed and built
-            end-to-end by {site.founder}, with a private client portal for progress, files and
+            end-to-end by {site.founderTitle}, with a private client portal for progress, files and
             invoices.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -57,11 +61,11 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 2. Proof bar (real numbers only) */}
-      <ProofBar stats={stats} />
+      {/* 2. Built to perform: real Lighthouse scores, hidden until measured */}
+      <BuiltToPerform projects={projects} />
 
-      {/* 3. Featured work */}
-      {featured.length > 0 && (
+      {/* 3. Recent work */}
+      {recent.length > 0 && (
         <section aria-labelledby="work" className="mx-auto max-w-6xl px-5 py-20">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <SectionHeading eyebrow="Selected work" title="Recent projects" id="work" />
@@ -70,7 +74,7 @@ export default async function HomePage() {
             </Link>
           </div>
           <Reveal as="ul" className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {featured.slice(0, 3).map((p) => (
+            {recent.map((p) => (
               <li key={p.slug}>
                 <ProjectCard project={p} />
               </li>

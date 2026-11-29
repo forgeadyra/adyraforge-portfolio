@@ -1,8 +1,11 @@
 """Load AdyraForge's real services and projects.
 
-Copy comes from the v1 site (adyraforge.netlify.app) and the projects' own live
-pages. Nothing is invented: no result metrics, client names or testimonials are
-seeded. Fill those in through the admin once confirmed.
+L'Atelier de Gastronomie and Humacare Medical Store are client work; every other
+project is a concept
+(kind=concept) and is never presented as a client. Copy comes from the v1 site
+(adyraforge.netlify.app) and the projects' own live pages. Nothing is invented:
+no result metrics, client names or testimonials are seeded. Fill those in
+through the admin once confirmed.
 
 Idempotent: existing rows (matched by slug) are left untouched so admin edits
 survive a re-run. Pass --force to reset seeded fields to these values.
@@ -82,10 +85,13 @@ SERVICES: list[dict[str, Any]] = [
 PROJECTS: list[dict[str, Any]] = [
     {
         "slug": "latelier-de-gastronomie",
+        "kind": Project.Kind.CLIENT,
         "title": "L'Atelier de Gastronomie",
         "industry": "Restaurant / fine dining",
-        "status": Project.Status.LIVE,
-        "live_url": "https://phenomenal-belekoy-881bf4.netlify.app/",
+        # Its old URL (phenomenal-belekoy-881bf4.netlify.app) returned Netlify's 404
+        # page on 2026-10-13, so it is not advertised as live. Restore with the new URL.
+        "status": Project.Status.NOT_LIVE,
+        "live_url": "",
         "summary": "A premium responsive website built for fine dining establishments.",
         "solution": (
             "A premium responsive website built for fine dining establishments. Features "
@@ -99,15 +105,19 @@ PROJECTS: list[dict[str, Any]] = [
         "order": 1,
     },
     {
-        "slug": "medicare-plus",
-        "title": "MediCare Plus",
-        "industry": "Healthcare / hospital",
+        "slug": "humacare-medical-store",
+        "kind": Project.Kind.CLIENT,
+        "title": "Humacare Medical Store",
+        "client_name": "Humacare Medical Store",
+        "industry": "Pharmacy / medical store",
         "status": Project.Status.LIVE,
-        "live_url": "https://multimedicareplus.netlify.app/",
-        "summary": "Website for a multi-specialty hospital, with online appointment booking.",
+        "live_url": "https://humacare-medical-store.netlify.app/",
+        "summary": "Website for a neighbourhood pharmacy in Mathura, Uttar Pradesh.",
+        # Only what the live site shows. No results until the owner confirms them.
         "solution": (
-            "A website for a premier multi-specialty hospital presenting its care and "
-            "technology, with online appointment booking."
+            "A website for a real medical store in Mathura: services, opening hours, "
+            "directions with a map, FAQs and a Hindi version. Customers can call or message "
+            "the store on WhatsApp in one tap."
         ),
         "technologies": ["netlify"],
         "services": ["websites"],
@@ -116,25 +126,45 @@ PROJECTS: list[dict[str, Any]] = [
         "order": 2,
     },
     {
+        "slug": "medicare-plus",
+        "kind": Project.Kind.CONCEPT,
+        "title": "MediCare Plus",
+        "industry": "Healthcare / hospital",
+        "status": Project.Status.LIVE,
+        "live_url": "https://multimedicareplus.netlify.app/",
+        "summary": "Hospital website concept with a 4-step booking flow (front-end prototype)",
+        "solution": (
+            "A front-end prototype of a multi-specialty hospital website: department "
+            "pages and a 4-step appointment booking flow. Not built for a real hospital."
+        ),
+        "technologies": ["netlify"],
+        "services": ["websites"],
+        # Concept work is never featured alongside client work.
+        "is_featured": False,
+        "published": True,
+        "order": 3,
+    },
+    {
         "slug": "mentality-landing-page",
+        "kind": Project.Kind.CONCEPT,
         "title": "mėntality landing page",
         "industry": "",
         "status": Project.Status.LIVE,
         "live_url": "https://forgementality.netlify.app/",
-        "summary": "",
-        "solution": "",
+        "summary": "Concept landing page for mėntality (not built for a client).",
+        "solution": "A concept landing page for mėntality. Not built for a real client.",
         "technologies": ["netlify"],
         "services": ["landing-pages"],
         "is_featured": False,
-        # Unpublished until its case-study copy is written.
-        "published": False,
-        "order": 3,
+        "published": True,
+        "order": 4,
     },
     {
         "slug": "nexus-operations-dashboard",
+        "kind": Project.Kind.CONCEPT,
         "title": "Nexus Operations Dashboard",
         "industry": "Enterprise operations",
-        "status": Project.Status.CONCEPT,
+        "status": Project.Status.NOT_LIVE,
         "live_url": "",
         "summary": "A layout concept for enterprise resource scheduling and operations logging.",
         "solution": (
@@ -145,13 +175,14 @@ PROJECTS: list[dict[str, Any]] = [
         "services": ["web-applications"],
         "is_featured": False,
         "published": True,
-        "order": 4,
+        "order": 5,
     },
     {
         "slug": "aether-product-launch",
+        "kind": Project.Kind.CONCEPT,
         "title": "Aether Product Launch",
         "industry": "Consumer hardware",
-        "status": Project.Status.CONCEPT,
+        "status": Project.Status.NOT_LIVE,
         "live_url": "",
         "summary": "A single-page marketing concept focusing on hardware releases.",
         "solution": (
@@ -162,7 +193,7 @@ PROJECTS: list[dict[str, Any]] = [
         "services": ["landing-pages"],
         "is_featured": False,
         "published": True,
-        "order": 5,
+        "order": 6,
     },
 ]
 

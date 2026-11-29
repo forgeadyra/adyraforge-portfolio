@@ -6,8 +6,8 @@ from .models import Project, ProjectImage, Service, Technology, Testimonial
 
 
 def file_url(field: Any) -> str | None:
-    # MEDIA_URL is absolute in every deployed environment (Cloudinary/S3 or the
-    # dev API origin), so this is safe to hand straight to the browser.
+    # Absolute everywhere: a 7-day presigned URL from the private media bucket in
+    # production, the dev API origin locally. Safe to hand straight to the browser.
     return field.url if field else None
 
 
@@ -49,6 +49,7 @@ class ProjectCardSerializer(serializers.ModelSerializer):
             "title",
             "summary",
             "industry",
+            "kind",
             "status",
             "is_featured",
             "live_url",
@@ -56,8 +57,15 @@ class ProjectCardSerializer(serializers.ModelSerializer):
             "cover_alt",
             "technologies",
             "services",
+            "lighthouse",
             "updated_at",
         )
+
+    lighthouse = serializers.SerializerMethodField()
+
+    def get_lighthouse(self, obj: Project) -> dict[str, Any] | None:
+        data = obj.lighthouse
+        return {**data, "measured_on": data["measured_on"].isoformat()} if data else None
 
     def get_cover_image(self, obj: Project) -> str | None:
         return file_url(obj.cover_image)
@@ -85,6 +93,7 @@ class ProjectDetailSerializer(ProjectCardSerializer):
             "problem",
             "solution",
             "result_metrics",
+            "results_note",
             "repo_url",
             "gallery",
             "similar",

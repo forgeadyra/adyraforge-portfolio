@@ -27,7 +27,7 @@ export const personLd = {
   "@type": "Person",
   "@id": `${site.url}/#founder`,
   name: site.founder,
-  jobTitle: "Web engineer",
+  jobTitle: `Founder of ${site.name}`,
   worksFor: { "@id": `${site.url}/#organization` },
   url: `${site.url}/about`,
   sameAs: [site.links.github],

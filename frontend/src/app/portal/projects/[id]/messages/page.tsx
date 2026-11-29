@@ -19,7 +19,7 @@ export default function MessagesPage() {
   const [busy, setBusy] = useState(false);
   const inputId = useId();
 
-  // Mark Forge's unread messages as read once they're shown.
+  // Mark the studio's unread messages as read once they're shown.
   useEffect(() => {
     data?.results
       .filter((m) => !m.is_mine && !m.read_at)

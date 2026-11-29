@@ -13,7 +13,7 @@ Every feature must serve that. Performance and trust beat spectacle.
   - /ml        → recommender code (scikit-learn), imported by the backend as a package
 - Database: PostgreSQL (Neon in prod, Docker Postgres locally). SQLite is forbidden, even in dev.
 - ONE backend framework: Django. Do not add Flask, FastAPI or Express.
-- Domains: frontend at adyraforge.com, API at api.adyraforge.com (same-site, so cookies work).
+- Domains: production at https://adyraforge.netlify.app; the browser only talks to that origin, and /api/* is proxied by Netlify to adyraforge-api.onrender.com. A custom domain later is an env + DNS change only.
 - Hosting: frontend on Netlify, backend on Render (or Railway), media on Cloudinary or S3.
 - Local dev via docker-compose (postgres, backend, frontend).
 

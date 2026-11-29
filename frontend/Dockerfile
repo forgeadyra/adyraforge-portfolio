@@ -6,8 +6,9 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
-RUN mkdir -p .next && chown -R node:node .next
-USER node
+# Runs as root on purpose: Docker Desktop mounts Windows/WSL2 drives root-owned 755,
+# so a non-root user can't write next-env.d.ts into the bind-mounted source.
+# Local dev only (ports bound to 127.0.0.1); production is built by Netlify.
 EXPOSE 3000
 HEALTHCHECK --interval=10s --timeout=5s --start-period=90s --retries=5 \
     CMD ["node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]

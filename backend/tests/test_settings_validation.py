@@ -34,7 +34,6 @@ def good_settings(**overrides: Any) -> dict[str, Any]:
         "trusted_proxy_count": "1",
         "private_bucket": "adyraforge-private",
         "media_bucket": "adyraforge-media",
-        "media_url": "https://adyraforge-media.s3.us-west-004.backblazeb2.com/",
         "storage_access_key_id": "placeholder-key-id",
         "storage_secret_access_key": "placeholder-not-real",
         "netlify_proxy_signing_secret": "x" * 16 + "placeholder-not-a-real-secret",
@@ -89,11 +88,6 @@ def test_valid_production_settings_pass() -> None:
         ({"storage_access_key_id": ""}, "STORAGE_ACCESS_KEY_ID is missing"),
         ({"storage_secret_access_key": ""}, "STORAGE_SECRET_ACCESS_KEY is missing"),
         ({"media_bucket": "adyraforge-private"}, "must differ"),
-        (
-            {"media_url": "http://adyraforge-media.s3.us-west-004.backblazeb2.com/"},
-            "MEDIA_URL must be",
-        ),
-        ({"media_url": "/media/"}, "MEDIA_URL must be"),
         ({"netlify_proxy_signing_secret": ""}, "NETLIFY_PROXY_SIGNING_SECRET must be set"),
         ({"netlify_proxy_signing_secret": "short"}, "NETLIFY_PROXY_SIGNING_SECRET must be set"),
         ({"default_from_email": ""}, "DEFAULT_FROM_EMAIL is missing"),
@@ -143,7 +137,6 @@ PROD_ENV = {
     "TRUSTED_PROXY_COUNT": "1",
     "PRIVATE_BUCKET": "adyraforge-private",
     "MEDIA_BUCKET": "adyraforge-media",
-    "MEDIA_URL": "https://adyraforge-media.s3.us-west-004.backblazeb2.com/",
     "STORAGE_ACCESS_KEY_ID": "placeholder-key-id",
     "STORAGE_SECRET_ACCESS_KEY": "placeholder-not-real",
     "STORAGE_ENDPOINT_URL": "https://s3.us-west-004.backblazeb2.com",
@@ -198,6 +191,12 @@ def test_production_refuses_to_boot_without_required_env(missing: str) -> None:
     assert missing in result.stderr
 
 
+def test_production_boots_without_media_url() -> None:
+    # Both buckets are private; media URLs are presigned, so no public origin exists.
+    assert "MEDIA_URL" not in PROD_ENV
+    assert _boot(PROD_ENV).returncode == 0
+
+
 def test_unset_django_env_means_production() -> None:
     env = {k: v for k, v in PROD_ENV.items() if k not in {"DJANGO_ENV", "SECRET_KEY"}}
     result = _boot(env)
@@ -212,6 +211,8 @@ def test_production_uploads_go_to_buckets_never_the_container_disk() -> None:
          "print(s.STORAGES['private']['BACKEND'], s.STORAGES['default']['BACKEND'],"
          " s.STORAGES['private']['OPTIONS']['querystring_auth'],"
          " s.STORAGES['default']['OPTIONS']['querystring_auth'],"
+         " s.STORAGES['default']['OPTIONS']['querystring_expire'],"
+         " s.STORAGES['default']['OPTIONS']['custom_domain'],"
          " s.STORAGES['private']['OPTIONS']['bucket_name'])"],
         cwd=BACKEND_DIR,
         env={**{k: v for k, v in os.environ.items() if k in {"PATH", "SYSTEMROOT", "HOME"}},
@@ -223,7 +224,9 @@ def test_production_uploads_go_to_buckets_never_the_container_disk() -> None:
         "storages.backends.s3.S3Storage",
         "storages.backends.s3.S3Storage",
         "True",  # private: presigned URLs only
-        "False",  # public media: plain URLs on the media domain
+        "True",  # media: private bucket too, presigned URLs only
+        "604800",  # 7 days (SigV4 max), far above the frontend's 1h ISR revalidate
+        "None",  # no public domain: URLs are signed against the S3 host
         "adyraforge-private",
     ]
 

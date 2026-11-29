@@ -32,6 +32,13 @@ describe("netlify.toml security headers", () => {
 
     expect(netlifyHeaders()).toEqual(fromNext);
     expect(fromNext["Content-Security-Policy"]).toContain("upgrade-insecure-requests");
+    expect(fromNext["Content-Security-Policy"]).toContain(
+      "img-src 'self' data: blob: https://*.backblazeb2.com",
+    );
+    // Presigned media URLs come from the B2 S3 host, not the bucket's own host.
+    expect(config.images?.remotePatterns).toEqual([
+      { protocol: "https", hostname: "**.backblazeb2.com", pathname: "/**" },
+    ]);
   });
 });
 

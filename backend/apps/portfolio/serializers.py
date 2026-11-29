@@ -6,8 +6,8 @@ from .models import Project, ProjectImage, Service, Technology, Testimonial
 
 
 def file_url(field: Any) -> str | None:
-    # MEDIA_URL is absolute in every deployed environment (Cloudinary/S3 or the
-    # dev API origin), so this is safe to hand straight to the browser.
+    # Absolute everywhere: a 7-day presigned URL from the private media bucket in
+    # production, the dev API origin locally. Safe to hand straight to the browser.
     return field.url if field else None
 
 

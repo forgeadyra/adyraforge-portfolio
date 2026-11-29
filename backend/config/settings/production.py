@@ -16,7 +16,7 @@ from .base import (
     EMAIL_USE_TLS,
     FRONTEND_URL,
     LEAD_NOTIFY_EMAIL,
-    MEDIA_URL,
+    MEDIA_URL_EXPIRE,
     NETLIFY_PROXY_SIGNING_SECRET,
     PRIVATE_URL_EXPIRE,
     SECRET_KEY,
@@ -50,14 +50,17 @@ _S3_COMMON = {
     "file_overwrite": False,  # names are UUIDs anyway; never replace an object
 }
 STORAGES = {
-    # Public media (re-encoded images): served from the bucket's public custom domain.
+    # Portfolio media (re-encoded images): also a PRIVATE bucket (B2 public buckets need
+    # a card). Served as presigned GET URLs that outlive the frontend's 1h ISR window.
     "default": {
         "BACKEND": "storages.backends.s3.S3Storage",
         "OPTIONS": {
             **_S3_COMMON,
             "bucket_name": MEDIA_BUCKET,
-            "querystring_auth": False,
-            "custom_domain": MEDIA_URL.split("://", 1)[-1].rstrip("/"),
+            "default_acl": "private",
+            "querystring_auth": True,
+            "querystring_expire": MEDIA_URL_EXPIRE,
+            "custom_domain": None,
         },
     },
     # Client files and invoices: a PRIVATE bucket. No public URL exists; the signed
@@ -95,7 +98,6 @@ validate_production_settings(
     trusted_proxy_count=TRUSTED_PROXY_COUNT_RAW,
     private_bucket=PRIVATE_BUCKET,
     media_bucket=MEDIA_BUCKET,
-    media_url=MEDIA_URL,
     storage_access_key_id=STORAGE_ACCESS_KEY_ID,
     storage_secret_access_key=STORAGE_SECRET_ACCESS_KEY,
     netlify_proxy_signing_secret=NETLIFY_PROXY_SIGNING_SECRET,

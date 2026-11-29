@@ -90,7 +90,6 @@ jobs:
           MEDIA_BUCKET: ci-media-bucket-not-real
           STORAGE_ACCESS_KEY_ID: ci-placeholder-not-a-real-key-id
           STORAGE_SECRET_ACCESS_KEY: ci-placeholder-not-a-real-secret
-          MEDIA_URL: https://media.invalid/
           NETLIFY_PROXY_SIGNING_SECRET: ci-placeholder-not-a-real-netlify-signing-secret
           DEFAULT_FROM_EMAIL: "CI <ci@example.invalid>"
           LEAD_NOTIFY_EMAIL: leads@example.invalid
@@ -113,7 +112,7 @@ jobs:
       # Obviously fake, never contacted (the build runs offline, see below).
       API_INTERNAL_URL: https://api.invalid
       NEXT_PUBLIC_SITE_URL: https://site.invalid
-      NEXT_PUBLIC_MEDIA_URL: https://media.s3.us-west-004.backblazeb2.com
+      NEXT_PUBLIC_MEDIA_URL: https://s3.us-west-004.backblazeb2.com
       # No backend in CI: ISR pages build with empty content. Real deploys must
       # reach the API at build time (the build fails otherwise, by design).
       NEXT_BUILD_WITHOUT_API: "1"

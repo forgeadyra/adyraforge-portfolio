@@ -125,8 +125,8 @@ Git hooks (gitleaks, ruff, black, eslint, prettier): `pre-commit install`.
 | `SESSION_COOKIE_DOMAIN` | leave **unset**: cookies are host-only on the site's domain (the browser reaches the API through the site's `/api` proxy) |
 | `CACHE_URL` | optional; defaults to `dbcache://django_cache` |
 | `SENTRY_DSN` | optional. Error monitoring with all data collection off and an extra scrubber (`apps/core/monitoring.py`). |
-| `PRIVATE_BUCKET`, `MEDIA_BUCKET` | S3-compatible buckets (Backblaze B2; any S3-compatible provider works). Private: client files and invoices, released only as 60-second presigned URLs after the signed-link ownership check. Media: public images. Must differ. |
-| `MEDIA_URL` | `https://` public URL of `MEDIA_BUCKET` (e.g. `https://<bucket>.s3.<region>.backblazeb2.com/`) |
+| `PRIVATE_BUCKET`, `MEDIA_BUCKET` | S3-compatible buckets (Backblaze B2; any S3-compatible provider works). Private: client files and invoices, released only as 60-second presigned URLs after the signed-link ownership check. Media: portfolio images, also private, served as 7-day presigned URLs (above the 1h ISR window). Must differ. |
+| `MEDIA_URL` | development only (`http://localhost:8000/media/`); production ignores it, media URLs are presigned |
 | `STORAGE_ACCESS_KEY_ID`, `STORAGE_SECRET_ACCESS_KEY`, `STORAGE_ENDPOINT_URL`, `STORAGE_REGION` | bucket credentials (a B2 application key scoped to the two buckets); B2 endpoint `https://s3.<region>.backblazeb2.com`, region `<region>` |
 
 Production refuses to boot (`ImproperlyConfigured`) if any of these is missing or insecure.

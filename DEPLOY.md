@@ -6,7 +6,7 @@ Production is **https://adyraforge.netlify.app**, and nothing else is browser-fa
 browser ──► adyraforge.netlify.app ──(/api/*, signed proxy)──► adyraforge-api.onrender.com ──► Neon (TLS)
                  │  pages: Next.js on Netlify                         Django + gunicorn (free)
                  └─ build / ISR / middleware call the Render URL directly (API_INTERNAL_URL)
-media: Backblaze B2 (public bucket for images, private bucket for client files)
+media: Backblaze B2 (two private buckets: images and client files, both served as presigned URLs)
 ```
 
 **You enter every secret yourself, in the dashboards. Never in git, never in chat.** Values in angle brackets are placeholders. Dashboard labels drift over time; if a menu name differs slightly, look for the nearest equivalent.
@@ -62,7 +62,7 @@ Where each URL goes:
 1. https://www.backblaze.com/sign-up/cloud-storage → create the account and verify your email.
 2. **B2 Cloud Storage → Buckets → Create a Bucket.** Do this twice:
    - `adyraforge-private` (names are global: add a suffix if taken). **Files in Bucket: Private.** Default encryption: Enable.
-   - `adyraforge-media`. **Files in Bucket: Public.** If B2 asks you to verify something before allowing a public bucket, do it.
+   - `adyraforge-media`. **Files in Bucket: Private** too (Public needs a payment card; it isn't needed). The API hands out 7-day presigned URLs for portfolio images.
 3. On each bucket card, note the **Endpoint**, e.g. `s3.us-west-004.backblazeb2.com`. The region is the part after `s3.`, here `us-west-004`.
 4. For **each** bucket: **Lifecycle Settings → Keep only the last version of the file.** B2 keeps every version by default, so deleted files would still count against the 10 GB.
 5. **Application Keys → Add a New Application Key.** Name `adyraforge-render`, **Allow access to Bucket(s): All**, **Type of Access: Read and Write**. Copy the **keyID** and the **applicationKey**; the key is shown once.
@@ -75,10 +75,9 @@ Where each URL goes:
    | `STORAGE_ENDPOINT_URL` | `https://s3.<region>.backblazeb2.com` |
    | `STORAGE_REGION` | `<region>`, e.g. `us-west-004` |
    | `STORAGE_ACCESS_KEY_ID` / `STORAGE_SECRET_ACCESS_KEY` | the keyID / the applicationKey |
-   | `MEDIA_URL` | `https://<MEDIA_BUCKET>.s3.<region>.backblazeb2.com/` |
 
-   And for Netlify: `NEXT_PUBLIC_MEDIA_URL` = the same origin, without the trailing slash.
-7. Check that the private bucket really is private. In a browser, open `https://adyraforge-private.s3.<region>.backblazeb2.com/x`. It must answer with an error (AccessDenied or NoSuchKey), never a listing.
+   No `MEDIA_URL`: neither bucket has a public origin. For Netlify: `NEXT_PUBLIC_MEDIA_URL` = `https://s3.<region>.backblazeb2.com`.
+7. Check that both buckets really are private. In a browser, open `https://adyraforge-private.s3.<region>.backblazeb2.com/x` and the same for `adyraforge-media`. Each must answer with an error (AccessDenied or NoSuchKey), never a file or a listing.
 
 ## 4. Gmail app password (outgoing mail)
 
@@ -126,7 +125,7 @@ The `maintenance` settings need only the database URL and a throwaway key. They 
    | `DATABASE_URL` | the Neon **app URL** (§2.4) |
    | `EMAIL_HOST_PASSWORD` | the Gmail app password (§4) |
    | `TURNSTILE_SECRET_KEY` | the Turnstile secret key (§5) |
-   | `PRIVATE_BUCKET`, `MEDIA_BUCKET`, `MEDIA_URL`, `STORAGE_ACCESS_KEY_ID`, `STORAGE_SECRET_ACCESS_KEY` | from §3 |
+   | `PRIVATE_BUCKET`, `MEDIA_BUCKET`, `STORAGE_ACCESS_KEY_ID`, `STORAGE_SECRET_ACCESS_KEY` | from §3 |
    | `SENTRY_DSN` | optional (§14) |
 
    Also **edit** the two B2 example values in `render.yaml`, `STORAGE_REGION` and `STORAGE_ENDPOINT_URL`, to your bucket's region.
@@ -172,7 +171,7 @@ Also: **Settings → Code security → Dependabot alerts** and **Dependabot secu
    |---|---|
    | `API_INTERNAL_URL` | `https://adyraforge-api.onrender.com` (the Render URL from §7.4) |
    | `NEXT_PUBLIC_SITE_URL` | `https://adyraforge.netlify.app` |
-   | `NEXT_PUBLIC_MEDIA_URL` | `https://<MEDIA_BUCKET>.s3.<region>.backblazeb2.com` |
+   | `NEXT_PUBLIC_MEDIA_URL` | `https://s3.<region>.backblazeb2.com` (§3) |
    | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Turnstile site key (§5) |
    | `NETLIFY_PROXY_SIGNING_SECRET` | same value as on Render (§1). **Its scopes must include Runtime**, or the proxy can't sign |
    | `NEXT_PUBLIC_SENTRY_DSN` | optional (§14) |

@@ -73,7 +73,6 @@ def validate_production_settings(
     trusted_proxy_count: str,
     private_bucket: str,
     media_bucket: str,
-    media_url: str,
     storage_access_key_id: str,
     storage_secret_access_key: str,
     netlify_proxy_signing_secret: str,
@@ -148,9 +147,7 @@ def validate_production_settings(
         if not value:
             errors.append(f"{name} is missing (uploads must not live on the container disk).")
     if private_bucket and private_bucket == media_bucket:
-        errors.append("PRIVATE_BUCKET must differ from the public MEDIA_BUCKET.")
-    if not media_url.startswith("https://"):
-        errors.append("MEDIA_URL must be the https:// public origin of MEDIA_BUCKET.")
+        errors.append("PRIVATE_BUCKET must differ from MEDIA_BUCKET.")
 
     if len(netlify_proxy_signing_secret) < MIN_PROXY_SECRET_LENGTH:
         errors.append(

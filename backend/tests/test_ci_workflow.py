@@ -60,8 +60,10 @@ def test_validation_requires_the_expected_core_settings() -> None:
     required = required_by_validation()
     # Sanity check that the extraction works; the real list is whatever validation.py says.
     expected = {"SECRET_KEY", "DATABASE_URL", "PRIVATE_BUCKET", "MEDIA_BUCKET",
-                "STORAGE_ACCESS_KEY_ID", "STORAGE_SECRET_ACCESS_KEY", "MEDIA_URL"}  # fmt: skip
+                "STORAGE_ACCESS_KEY_ID", "STORAGE_SECRET_ACCESS_KEY"}  # fmt: skip
     assert expected <= required
+    # Both buckets are private (presigned URLs), so there is no public media origin.
+    assert "MEDIA_URL" not in required
 
 
 def test_ci_check_deploy_step_sets_every_required_name() -> None:
@@ -71,6 +73,7 @@ def test_ci_check_deploy_step_sets_every_required_name() -> None:
     missing = required_by_validation() - set(env) - {"SECRET_KEY"}
     assert not missing, f"ci.yml check --deploy step does not set: {sorted(missing)}"
     assert env["PRIVATE_BUCKET"] != env["MEDIA_BUCKET"]
+    assert "MEDIA_URL" not in env, "MEDIA_URL is no longer used in production"
 
 
 def test_ci_check_deploy_env_boots_production() -> None:

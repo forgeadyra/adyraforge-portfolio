@@ -312,6 +312,9 @@ STORAGES = {
 # Lifetime of a presigned bucket URL handed out by the signed download view. Short:
 # it is issued only after the per-user, ownership-checked link has been verified.
 PRIVATE_URL_EXPIRE = 60
+# Portfolio media presigned URLs: 7 days, the SigV4 maximum. Must stay well above the
+# frontend ISR revalidate (1h) so a cached page never points at an expired image.
+MEDIA_URL_EXPIRE = 7 * 24 * 3600
 
 # --- Logging (rule 14): no request bodies, cookies or credentials -------------
 LOGGING = {

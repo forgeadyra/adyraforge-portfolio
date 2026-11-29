@@ -69,9 +69,7 @@ services:
       - key: PRIVATE_BUCKET
         sync: false # e.g. adyraforge-private (Private bucket)
       - key: MEDIA_BUCKET
-        sync: false # e.g. adyraforge-media (Public bucket)
-      - key: MEDIA_URL
-        sync: false # https://<MEDIA_BUCKET>.s3.<region>.backblazeb2.com/
+        sync: false # e.g. adyraforge-media (Private bucket too: images use presigned URLs)
       # --- secrets: set in the dashboard -----------------------------------------
       - key: SECRET_KEY # 50+ chars; see DEPLOY.md (Render's generateValue is too short)
         sync: false

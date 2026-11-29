@@ -28,10 +28,11 @@ const site = originOf(
   "NEXT_PUBLIC_SITE_URL",
   "http://localhost:3000",
 );
-// Public media bucket (Backblaze B2). Locally, Django serves /media from the API.
+// Media bucket (Backblaze B2, private: images arrive as presigned URLs). Locally,
+// Django serves /media from the API.
 const media = originOf(process.env.NEXT_PUBLIC_MEDIA_URL, "NEXT_PUBLIC_MEDIA_URL", api.origin);
 
-// B2 serves public files from several hosts (f00N.backblazeb2.com and
+// Presigned B2 URLs use the S3 host (s3.<region>.backblazeb2.com or
 // <bucket>.s3.<region>.backblazeb2.com), so production allows the provider's domain.
 // netlify.toml repeats this exact CSP (a test keeps them identical), which is why it
 // is a fixed value and not derived from the bucket's URL.
@@ -88,11 +89,17 @@ const remote = (u: URL) => ({
   pathname: "/**",
 });
 
+// next/image must accept the presigned URLs (any B2 S3 host, any signed query string).
+const mediaPattern =
+  mediaSource(media) === B2_MEDIA
+    ? { protocol: "https" as const, hostname: "**.backblazeb2.com", pathname: "/**" }
+    : remote(media);
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   productionBrowserSourceMaps: false,
   reactStrictMode: true,
-  images: { remotePatterns: [remote(media)], formats: ["image/avif", "image/webp"] },
+  images: { remotePatterns: [mediaPattern], formats: ["image/avif", "image/webp"] },
   // Linting runs as its own CI step with the project's flat config.
   eslint: { ignoreDuringBuilds: true },
   // Django URLs end in "/": never let Next strip it before the /api proxy below.

@@ -1,6 +1,6 @@
 # Runtime dependencies. Compile with:
 #   pip-compile --generate-hashes --strip-extras -o base.txt base.in
-Django>=5.2,<5.3
+Django>=6.1.3,<6.2
 djangorestframework
 django-environ
 argon2-cffi

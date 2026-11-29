@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import type { Lighthouse, ProjectCard, Service, Testimonial } from "@/lib/content";
-import { formatPrice } from "@/lib/site";
+import { formatPrice, site } from "@/lib/site";
 
 import { LighthouseScores, formatMeasured } from "./LighthouseScores";
 import { ProjectBadges } from "./ProjectBadges";
@@ -157,7 +157,7 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
 
 export function CtaBand({
   title = "Have a project in mind?",
-  body = "The project planner takes two minutes and gives Forge everything needed to reply with a clear next step.",
+  body = `The project planner takes two minutes and gives ${site.founder} everything needed to reply with a clear next step.`,
 }: {
   title?: string;
   body?: string;

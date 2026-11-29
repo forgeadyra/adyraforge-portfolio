@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 
 import { Alert, Button, Field, errorText } from "@/components/ui";
 import { api } from "@/lib/api";
+import { site } from "@/lib/site";
 
 import { Honeypot, Turnstile } from "./Turnstile";
 import { BUDGETS, PROJECT_TYPES, TIMELINES, utmFromUrl } from "./form-options";
@@ -60,7 +61,7 @@ export function ContactForm() {
       <div role="status" className="rounded-xl border border-gold/40 bg-surface p-8">
         <p className="font-display text-2xl font-bold">Message sent.</p>
         <p className="mt-2 text-ink/80">
-          {state.text} Forge will reply to {form.email}.
+          {state.text} {site.founder} will reply to {form.email}.
         </p>
       </div>
     );

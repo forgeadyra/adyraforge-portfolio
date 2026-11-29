@@ -17,7 +17,7 @@ export default function ContactPage() {
         <p className="text-xs uppercase tracking-[0.2em] text-gold">Contact</p>
         <h1 className="mt-3 font-display text-4xl font-bold sm:text-5xl">Let&apos;s talk</h1>
         <p className="mt-4 text-lg text-ink/80">
-          Tell Forge what you need. Not sure about scope yet? The{" "}
+          Tell {site.founder} what you need. Not sure about scope yet? The{" "}
           <Link href="/planner">project planner</Link> walks you through it.
         </p>
         <dl className="mt-10 space-y-4 text-sm">

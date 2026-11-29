@@ -5,6 +5,7 @@ import { useId, useRef, useState, type FormEvent } from "react";
 
 import { Alert, Button, Field, errorText } from "@/components/ui";
 import { api } from "@/lib/api";
+import { site } from "@/lib/site";
 
 import { Honeypot, Turnstile } from "./Turnstile";
 import { BUDGETS, FEATURES, PROJECT_TYPES, TIMELINES, utmFromUrl } from "./form-options";
@@ -126,7 +127,7 @@ export function PlannerForm() {
         <h2 className="font-display text-2xl font-bold">Thanks, your plan is in.</h2>
         <p className="mt-2 text-ink/80">
           {contact.email
-            ? `Forge will reply to ${contact.email}.`
+            ? `${site.founder} will reply to ${contact.email}.`
             : "Add your details on the contact page if you'd like a reply."}
         </p>
         {result.recommended_services.length > 0 && (
@@ -249,7 +250,7 @@ export function PlannerForm() {
       {step === 3 && (
         <div>
           <p className="mb-4 font-display text-xl font-bold">
-            Where should Forge reply? (optional)
+            Where should {site.founder} reply? (optional)
           </p>
           <div className="grid gap-x-4 sm:grid-cols-2">
             <Field

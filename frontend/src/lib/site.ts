@@ -4,8 +4,9 @@ export const site = {
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/+$/, ""),
   tagline: "We forge websites that work as hard as you do.",
   description:
-    "AdyraForge is a freelance web development studio building high-performance business websites, landing pages and web applications. Founded by Forge under Adyra Group.",
-  founder: "Forge",
+    "AdyraForge is a freelance web development studio building high-performance business websites, landing pages and web applications. Founded by Aditya Singh under Adyra Group.",
+  founder: "Aditya Singh",
+  founderTitle: "Aditya Singh, Founder of AdyraForge",
   parent: "Adyra Group",
   email: "forgeadyra@gmail.com",
   links: {

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 
 import { PlannerForm } from "@/components/site/PlannerForm";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Project planner",
-  description:
-    "Plan your website or web app in four quick steps: type, scope, budget and timeline. Forge replies with a clear next step.",
+  description: `Plan your website or web app in four quick steps: type, scope, budget and timeline. ${site.founder} replies with a clear next step.`,
   alternates: { canonical: "/planner" },
 };
 

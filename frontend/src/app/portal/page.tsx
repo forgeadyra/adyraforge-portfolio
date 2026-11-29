@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Alert, Empty, errorText, formatDate } from "@/components/ui";
 import { endpoints } from "@/lib/api";
 import { STATUS_LABEL } from "@/lib/labels";
+import { site } from "@/lib/site";
 import { useApi } from "@/lib/use-api";
 
 export default function PortalHome() {
@@ -16,7 +17,7 @@ export default function PortalHome() {
       <div className="mt-8" aria-live="polite" aria-busy={loading}>
         {error ? <Alert tone="error">{errorText(error)}</Alert> : null}
         {data && data.results.length === 0 && (
-          <Empty>No projects yet. Forge will add yours here.</Empty>
+          <Empty>No projects yet. {site.founder} will add yours here.</Empty>
         )}
         <ul className="grid gap-4 sm:grid-cols-2">
           {data?.results.map((p) => (

@@ -144,6 +144,7 @@ def test_invite_lets_a_new_client_set_a_password_once(make_user) -> None:
     user = make_user(email="new@example.com", password=None)
     send_invite(user)
     token = invite_token_from_email()
+    assert "Aditya Singh, Founder of AdyraForge" in mail.outbox[-1].body
 
     assert api_login(Client(), "new@example.com", NEW).status_code == 400  # not yet
     assert accept(token).status_code == 200

@@ -40,7 +40,7 @@ export default async function HomePage() {
           </h1>
           <p className="mt-6 max-w-lg text-lg text-ink/80">
             Fast business websites, landing pages and web applications, designed and built
-            end-to-end by {site.founder}, with a private client portal for progress, files and
+            end-to-end by {site.founderTitle}, with a private client portal for progress, files and
             invoices.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">

@@ -12,10 +12,10 @@ def send_invite(user: User) -> None:
         subject="Your AdyraForge client portal",
         message=(
             f"Hi{(' ' + user.full_name) if user.full_name else ''},\n\n"
-            "Forge has set up a client portal for your project. Choose a password to "
-            f"activate your account:\n\n{link}\n\n"
+            f"{settings.FOUNDER_NAME} has set up a client portal for your project. "
+            f"Choose a password to activate your account:\n\n{link}\n\n"
             f"This link works once and expires in {hours} hours. If you weren't expecting "
-            "it, you can ignore this email.\n\n— AdyraForge"
+            f"it, you can ignore this email.\n\n— {settings.FOUNDER_NAME}, Founder of AdyraForge"
         ),
         from_email=None,
         recipient_list=[user.email],

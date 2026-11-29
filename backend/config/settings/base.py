@@ -171,6 +171,9 @@ SESSION_SAVE_EVERY_REQUEST = False
 PASSWORD_RESET_TIMEOUT = 60 * 60
 # Client invite links: 72 hours, single-use (apps.accounts.tokens).
 INVITE_MAX_AGE = 60 * 60 * 72
+
+# Public name of the person behind the brand (emails). Frontend twin: site.founder.
+FOUNDER_NAME = "Aditya Singh"
 # Signed private-file download links.
 DOWNLOAD_URL_MAX_AGE = 60 * 5
 

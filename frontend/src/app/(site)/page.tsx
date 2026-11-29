@@ -22,7 +22,11 @@ export default async function HomePage() {
     content.services(),
     content.testimonials(),
   ]);
-  const featured = projects.filter((p) => p.is_featured);
+  // Client work first, then concepts (each card carries its Concept/Client badge).
+  const recent = [
+    ...projects.filter((p) => p.kind === "client"),
+    ...projects.filter((p) => p.kind !== "client"),
+  ].slice(0, 3);
 
   return (
     <>
@@ -60,8 +64,8 @@ export default async function HomePage() {
       {/* 2. Built to perform: real Lighthouse scores, hidden until measured */}
       <BuiltToPerform projects={projects} />
 
-      {/* 3. Featured work */}
-      {featured.length > 0 && (
+      {/* 3. Recent work */}
+      {recent.length > 0 && (
         <section aria-labelledby="work" className="mx-auto max-w-6xl px-5 py-20">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <SectionHeading eyebrow="Selected work" title="Recent projects" id="work" />
@@ -70,7 +74,7 @@ export default async function HomePage() {
             </Link>
           </div>
           <Reveal as="ul" className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {featured.slice(0, 3).map((p) => (
+            {recent.map((p) => (
               <li key={p.slug}>
                 <ProjectCard project={p} />
               </li>

@@ -1,6 +1,7 @@
 """Load AdyraForge's real services and projects.
 
-Only L'Atelier de Gastronomie is client work; every other project is a concept
+L'Atelier de Gastronomie and Humacare Medical Store are client work; every other
+project is a concept
 (kind=concept) and is never presented as a client. Copy comes from the v1 site
 (adyraforge.netlify.app) and the projects' own live pages. Nothing is invented:
 no result metrics, client names or testimonials are seeded. Fill those in
@@ -104,6 +105,27 @@ PROJECTS: list[dict[str, Any]] = [
         "order": 1,
     },
     {
+        "slug": "humacare-medical-store",
+        "kind": Project.Kind.CLIENT,
+        "title": "Humacare Medical Store",
+        "client_name": "Humacare Medical Store",
+        "industry": "Pharmacy / medical store",
+        "status": Project.Status.LIVE,
+        "live_url": "https://humacare-medical-store.netlify.app/",
+        "summary": "Website for a neighbourhood pharmacy in Mathura, Uttar Pradesh.",
+        # Only what the live site shows. No results until the owner confirms them.
+        "solution": (
+            "A website for a real medical store in Mathura: services, opening hours, "
+            "directions with a map, FAQs and a Hindi version. Customers can call or message "
+            "the store on WhatsApp in one tap."
+        ),
+        "technologies": ["netlify"],
+        "services": ["websites"],
+        "is_featured": True,
+        "published": True,
+        "order": 2,
+    },
+    {
         "slug": "medicare-plus",
         "kind": Project.Kind.CONCEPT,
         "title": "MediCare Plus",
@@ -120,7 +142,7 @@ PROJECTS: list[dict[str, Any]] = [
         # Concept work is never featured alongside client work.
         "is_featured": False,
         "published": True,
-        "order": 2,
+        "order": 3,
     },
     {
         "slug": "mentality-landing-page",
@@ -129,14 +151,13 @@ PROJECTS: list[dict[str, Any]] = [
         "industry": "",
         "status": Project.Status.LIVE,
         "live_url": "https://forgementality.netlify.app/",
-        "summary": "",
-        "solution": "",
+        "summary": "Concept landing page for mėntality (not built for a client).",
+        "solution": "A concept landing page for mėntality. Not built for a real client.",
         "technologies": ["netlify"],
         "services": ["landing-pages"],
         "is_featured": False,
-        # Unpublished until its case-study copy is written.
-        "published": False,
-        "order": 3,
+        "published": True,
+        "order": 4,
     },
     {
         "slug": "nexus-operations-dashboard",
@@ -154,7 +175,7 @@ PROJECTS: list[dict[str, Any]] = [
         "services": ["web-applications"],
         "is_featured": False,
         "published": True,
-        "order": 4,
+        "order": 5,
     },
     {
         "slug": "aether-product-launch",
@@ -172,7 +193,7 @@ PROJECTS: list[dict[str, Any]] = [
         "services": ["landing-pages"],
         "is_featured": False,
         "published": True,
-        "order": 5,
+        "order": 6,
     },
 ]
 

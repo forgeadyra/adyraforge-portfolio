@@ -10,6 +10,7 @@ def test_seed_loads_real_projects() -> None:
     projects = {p.slug: p for p in Project.objects.all()}
     assert set(projects) == {
         "latelier-de-gastronomie",
+        "humacare-medical-store",
         "medicare-plus",
         "mentality-landing-page",
         "nexus-operations-dashboard",
@@ -17,8 +18,15 @@ def test_seed_loads_real_projects() -> None:
     }
     assert projects["medicare-plus"].live_url == "https://multimedicareplus.netlify.app/"
     assert projects["mentality-landing-page"].live_url == "https://forgementality.netlify.app/"
-    # Only L'Atelier is client work; everything else is a concept.
-    assert {p.slug for p in Project.objects.filter(kind="client")} == {"latelier-de-gastronomie"}
+    assert projects["humacare-medical-store"].live_url == (
+        "https://humacare-medical-store.netlify.app/"
+    )
+    # Only L'Atelier and Humacare are client work; everything else is a concept.
+    assert {p.slug for p in Project.objects.filter(kind="client")} == {
+        "latelier-de-gastronomie",
+        "humacare-medical-store",
+    }
+    assert all(p.published for p in projects.values())
     # L'Atelier's old URL is a Netlify 404, so it isn't advertised as live.
     assert {p.slug for p in Project.objects.filter(status="not_live")} == {
         "latelier-de-gastronomie",
@@ -39,7 +47,7 @@ def test_seed_is_idempotent_and_keeps_admin_edits() -> None:
     call_command("seed_portfolio")
     Project.objects.filter(slug="medicare-plus").update(summary="Edited in admin")
     call_command("seed_portfolio")
-    assert Project.objects.count() == 5
+    assert Project.objects.count() == 6
     assert Project.objects.get(slug="medicare-plus").summary == "Edited in admin"
 
 

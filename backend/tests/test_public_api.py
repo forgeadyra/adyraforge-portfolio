@@ -18,8 +18,9 @@ def get(path: str, **params):
 
 
 def test_only_published_projects_are_listed(seeded) -> None:
+    Project.objects.filter(slug="mentality-landing-page").update(published=False)
     slugs = {p["slug"] for p in get("projects/").json()}
-    assert "mentality-landing-page" not in slugs  # unpublished in the seed
+    assert "mentality-landing-page" not in slugs
     assert "latelier-de-gastronomie" in slugs
     assert get("projects/mentality-landing-page/").status_code == 404
 
@@ -33,10 +34,12 @@ def test_project_filters(seeded) -> None:
     # Only client work is featured; concepts (MediCare Plus) are listed, never featured.
     assert {p["slug"] for p in get("projects/", featured="1").json()} == {
         "latelier-de-gastronomie",
+        "humacare-medical-store",
     }
 
 
 def test_case_study_detail_has_similar_projects_that_really_overlap(seeded) -> None:
+    Project.objects.filter(slug="mentality-landing-page").update(published=False)
     detail = get("projects/aether-product-launch/").json()
     assert detail["title"] == "Aether Product Launch"
     similar = [p["slug"] for p in detail["similar"]]
@@ -45,11 +48,13 @@ def test_case_study_detail_has_similar_projects_that_really_overlap(seeded) -> N
     assert similar and similar[0] == "latelier-de-gastronomie"  # shares HTML5 + JavaScript
 
 
-def test_kind_is_exposed_and_only_latelier_is_a_client(seeded) -> None:
+def test_kind_is_exposed_for_client_and_concept_work(seeded) -> None:
     kinds = {p["slug"]: p["kind"] for p in get("projects/").json()}
     assert kinds == {
         "latelier-de-gastronomie": "client",
+        "humacare-medical-store": "client",
         "medicare-plus": "concept",
+        "mentality-landing-page": "concept",
         "nexus-operations-dashboard": "concept",
         "aether-product-launch": "concept",
     }
